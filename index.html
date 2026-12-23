@@ -1212,7 +1212,7 @@ const wahl = a => a[Math.floor(Math.random()*a.length)];
 const zufall = (a,b,schritt=1) => Math.round((a+Math.random()*(b-a))/schritt)*schritt;
 const mk=(t,k)=>t+"_"+k;
 function nkText(d){return d===0?"ganze Zahl":d===1?"1 Nachkommastelle":d+" Nachkommastellen";}
-function gerundetOk(v,l,d){const e=Math.pow(10,-d),lr=Math.round(l/e)*e;return Math.abs(v-lr)<=e*1.0001;}
+function gerundetOk(v,l,d,weit){if(d===0&&!weit&&Math.abs(l-Math.round(l))<1e-6)return Math.abs(v-Math.round(l))<1e-6; /* genau ganze Ergebnisse (Stück, Kanal, MHz) ohne Toleranz */ const e=Math.pow(10,-d),lr=Math.round(l/e)*e;return Math.abs(v-lr)<=e*1.0001;}
 
 /* ---------- Speicher (nur lokal) ---------- */
 const SPEICHER = "lernfit_eie12_gus_v1";
