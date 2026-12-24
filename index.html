@@ -232,7 +232,7 @@ const KUNSTHAUS_LS="https://bs1-et.github.io/EIE12-GuS-01-BMA-Kunsthaus/";
 const THEMEN = [
  {id:"bma", nr:1, icon:"🔥", kurz:"🔥 BMA", titel:"Brandmeldeanlagen (BMA)", text:"System und Komponenten, Melderauswahl mit Melder-Labor, Projektierung mit A<sub>M</sub> und D<sub>H</sub>, Meldergruppen, Ringbus, Energieversorgung und Betrieb", aktiv:true},
  {id:"ema", nr:2, icon:"🚨", kurz:"🚨 EMA", titel:"Einbruchmeldeanlagen (EMA) – Grundlagen", text:"Normen und Klassen, Baugruppen, Überwachungsarten, Melder, Meldergruppen, Scharfschalten, Energieversorgung", aktiv:false},
- {id:"gma", nr:3, icon:"📟", titel:"Gefahrenmeldeanlagen und Übertragungseinrichtungen", text:"Zentralen, Übertragungswege, Alarmempfangsstellen"},
+ {id:"gma", nr:3, icon:"📟", kurz:"📟 GMA", titel:"Gefahrenmeldeanlagen: Überfall, Gas und Wasser", text:"Überfallmelder, Gas- und Wassermelder, Meldergruppen prüfen, Übertragung zur Leitstelle, Alarmplan und Übergabe", aktiv:false},
  {id:"saa", nr:4, icon:"📢", titel:"Sprachalarmanlagen (SAA/ELA)", text:"Aufbau, Lautsprecherlinien, Verständlichkeit"},
  {id:"pf", nr:5, icon:"🎓", titel:"Prüfungsfit GuS: Analyse- und Planungsaufgaben", text:"Aufgaben im Stil der Gesellenprüfung Teil A und B"},
  {id:"wdh", nr:6, icon:"🎯", titel:"Jahreswiederholung GuS 12", text:"Gemischte Aufgaben aus allen Themen"}
@@ -256,12 +256,20 @@ const THEMA_ST = {
  {id:"e6", icon:"🔐", titel:"Scharfschalten und Zwangsläufigkeit", text:"Scharf/unscharf, Zwangsläufigkeit, Sperrelement, geistiger Verschluss, Signalgeber"},
  {id:"e7", icon:"🔋", titel:"Energieversorgung und Leitungen", text:"Akkukapazität, Spannungsfall, Leitungsquerschnitt", tool:["🧮 Rechentrainer","emaTrainer"]},
  {id:"etest", icon:"🏁", titel:"Abschlusstest EMA", text:"14 gemischte Fragen – bestanden ab 80 %", test:true}
+ ],
+ gma:[
+ {id:"g1", icon:"🤫", titel:"Überfall und technische Alarme", text:"Still oder laut? Was ist immer aktiv? Alarmierungstypen und Normen"},
+ {id:"g2", icon:"💧", titel:"Gas- und Wassermelder richtig setzen", text:"Schwerer oder leichter als Luft, Montageorte, Prüfung", tool:["🧮 Gas-Trainer","gasTrainer"]},
+ {id:"g3", icon:"🔌", titel:"Anschließen und Fehler finden", text:"Öffner, Abschlusswiderstand, Spannung an der Meldergruppe", init:"gmaViz", tool:["🧮 Meldergruppen-Trainer","gmaMgTrainer"]},
+ {id:"g4", icon:"📡", titel:"Leitstelle, Alarmplan und Übergabe", text:"Übertragungsweg, NSL, Verhalten im Alarmfall, Einweisung"},
+ {id:"gtest", icon:"🏁", titel:"Abschlusstest Gefahrenmeldeanlagen", text:"12 gemischte Fragen – bestanden ab 80 %", test:true}
  ]
 };
 const STATIONEN=[].concat(...Object.entries(THEMA_ST).map(([t,a])=>a.map(x=>Object.assign(x,{thema:t}))));
-const TEST_ANZ={bma:{n:12,anz:{b1:3,b2:3,b3:3,b4:3}},ema:{n:14,anz:{e1:2,e2:2,e3:2,e4:2,e5:2,e6:2,e7:2}}};
+const TEST_ANZ={bma:{n:12,anz:{b1:3,b2:3,b3:3,b4:3}},ema:{n:14,anz:{e1:2,e2:2,e3:2,e4:2,e5:2,e6:2,e7:2}},gma:{n:12,anz:{g1:3,g2:3,g3:3,g4:3}}};
 const LEIT={ bma:`Gehört zu <b>LS 1–7: „Brandmeldeanlage für das Kunsthaus am Roten Main“</b> (Lernlandkarte im Unterricht). Hier übst und wiederholst du die Fachinhalte – mit anderen Zahlen als im Unterricht.`,
- ema:`Du arbeitest bei der <i>Sicherheitstechnik Ochsenkopf GmbH</i> in Bayreuth (fiktiv). Ein Grafikbüro mit Atelier, Besprechungszimmer und Büro will eine Einbruchmeldeanlage. Dein Monteur Herr Wiesent bittet dich, beim Kundengespräch zu erklären, <b>aus welchen Teilen eine EMA besteht</b>, <b>welche Melder wohin gehören</b> und <b>was „scharfschalten“ und „Zwangsläufigkeit“ bedeuten</b>. Außerdem sollst du Akku und Leitungen für die Signalgeber berechnen. Erst nach dem bestandenen Abschlusstest planst du die Melder im Grundriss.`
+ ema:`Du arbeitest bei der <i>Sicherheitstechnik Ochsenkopf GmbH</i> in Bayreuth (fiktiv). Ein Grafikbüro mit Atelier, Besprechungszimmer und Büro will eine Einbruchmeldeanlage. Dein Monteur Herr Wiesent bittet dich, beim Kundengespräch zu erklären, <b>aus welchen Teilen eine EMA besteht</b>, <b>welche Melder wohin gehören</b> und <b>was „scharfschalten“ und „Zwangsläufigkeit“ bedeuten</b>. Außerdem sollst du Akku und Leitungen für die Signalgeber berechnen. Erst nach dem bestandenen Abschlusstest planst du die Melder im Grundriss.`,
+ gma:`Gehört zu <b>LS 1–3: „Campingplatz Weiherblick rüstet nach“</b> (Beratungsmappe im Unterricht). Hier übst und wiederholst du die Fachinhalte – mit anderen Zahlen als im Unterricht.`
 };
 
 /* ---------- Lernziele (Handlungskompetenzmatrix) ---------- */
@@ -279,6 +287,14 @@ ema:[
  ["IA3","berechnen Akkukapazität, zulässigen Spannungsfall und Leitungsquerschnitt."],
  ["IB2","ordnen Melder den Überwachungsbereichen zu und planen sie im Grundriss."],
  ["IC2","vermeiden Fehlalarme durch fachgerechte Montage und beachten die Vorgaben für Signalgeber."],
+ ["IIB2","schätzen ihren Lernstand mit Karteikasten, Quiz und Punktmatrix selbst ein und wählen passende Übungen."]
+],
+gma:[
+ ["IA1","nennen die Arten von Gefahrenmeldeanlagen, den Weg des Alarms und die Aufgabe der Leitstelle."],
+ ["IA2","erklären, warum Überfall still gemeldet wird und warum technische Alarme immer aktiv sind."],
+ ["IA3","berechnen, ob ein Gas zu Boden sinkt, und den Sollwert der Spannung an einer Meldergruppe."],
+ ["IB2","wählen den richtigen Montageort und ordnen Messwerte einem Fehler zu."],
+ ["IC2","handeln bei Gas, Wasser und Überfall so, dass niemand gefährdet wird."],
  ["IIB2","schätzen ihren Lernstand mit Karteikasten, Quiz und Punktmatrix selbst ein und wählen passende Übungen."]
 ]};
 const KOORD={IA1:"Wissen wiedergeben (nennen, zuordnen)",IA2:"Wissen erklären und begründen",IA3:"Wissen anwenden (auswählen, berechnen)",IB2:"Können einüben (prüfen, ordnen)",IC2:"Verantwortlich und sicher handeln"};
@@ -842,6 +858,79 @@ const QUIZ_EMA = {
 };
 
 Object.assign(INFO,INFO_EMA); Object.assign(KARTEN,KARTEN_EMA); Object.assign(QUIZ,QUIZ_EMA);
+
+/* =========================================================
+   Thema 3: Gefahrenmeldeanlagen (Überfall, Gas, Wasser)
+   ========================================================= */
+const GASE=[["Propan",44],["Butan",58],["Methan (Erdgas)",16],["Wasserstoff",2],["Ammoniak",17],["Acetylen",26],["Kohlenstoffdioxid",44],["Ethan",30],["Pentan",72]];
+function gasTrainer(z){
+ const a=([n,m])=>{const d=m/29;return {f:`${n} hat die molare Masse M = ${m} g/mol, Luft 29 g/mol. Berechne d = M (Gas) / M (Luft).`,l:d,nk:2,einheit:"",hilfen:["Teile die molare Masse des Gases durch 29 g/mol.","d größer als 1: schwerer als Luft. d kleiner als 1: leichter als Luft."],weg:`d = ${m} / 29 = ${fx(d,2)} → ${d>1?"schwerer als Luft, sammelt sich am Boden":"leichter als Luft, steigt auf"}`};};
+ starteTrainer(z,"gma-gas",[Object.assign(a(GASE[4]),{quelle:"Startaufgabe"})],()=>a(wahl(GASE)));}
+function mgAufgabe(U,ri,re,art){
+ const par=art==="par",r=par?re/2:re,u=U*r/(ri+r);
+ return {f:par?`U = ${U} V, R<sub>i</sub> = ${fx(ri,1)} kΩ, R<sub>E</sub> = ${fx(re,1)} kΩ. Aus Versehen liegt ein zweiter gleich großer Widerstand parallel zu R<sub>E</sub>. Welche Spannung U<sub>MG</sub> misst du?`:`U = ${U} V, R<sub>i</sub> = ${fx(ri,1)} kΩ, R<sub>E</sub> = ${fx(re,1)} kΩ. Berechne U<sub>MG</sub> im Ruhezustand.`,l:u,nk:2,einheit:"V",
+  hilfen:par?["Zwei gleiche Widerstände parallel ergeben den halben Wert.","U<sub>MG</sub> = U · R / (R<sub>i</sub> + R)"]:["Es ist ein Spannungsteiler aus R<sub>i</sub> und R<sub>E</sub>.","U<sub>MG</sub> = U · R<sub>E</sub> / (R<sub>i</sub> + R<sub>E</sub>)"],
+  weg:`U<sub>MG</sub> = ${U} V · ${fx(r,2)} / (${fx(ri,1)} + ${fx(r,2)}) = ${fx(u,2)} V`};}
+function gmaMgTrainer(z){starteTrainer(z,"gma-mg",[Object.assign(mgAufgabe(12,6.8,12,"ruhe"),{quelle:"Startaufgabe"}),Object.assign(mgAufgabe(24,5.6,12,"par"),{quelle:"Startaufgabe"})],()=>mgAufgabe(wahl([12,15,24]),wahl([2.2,3.3,5.6,6.8]),wahl([5.6,6.8,12,15]),wahl(["ruhe","ruhe","par"])));}
+let GMV="ruhe";
+function gmaViz(z){document.getElementById(z).innerHTML='<div style="margin-bottom:6px">'+[["ruhe","Ruhe"],["aus","Melder ausgelöst"],["bruch","Drahtbruch"],["kurz","Kurzschluss"]].map(([k,n])=>`<button class="btn klein" onclick="GMV='${k}';gmaVizZ()">${n}</button>`).join(" ")+'</div><div id="gmvBild"></div><div id="gmvTxt" aria-live="polite"></div>';gmaVizZ();}
+function gmaVizZ(){
+ const u={ruhe:9,aus:12,bruch:12,kurz:0}[GMV],rot="#C62828",f=GMV==="ruhe"?"#2e7d32":rot;
+ const L=(a,b,c,d,w=2.5,k="#222")=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${k}" stroke-width="${w}"/>`,T=(x,y,s,a="middle",g=14)=>`<text x="${x}" y="${y}" font-size="${g}" text-anchor="${a}" fill="#222">${s}</text>`;
+ let g='<rect x="0" y="0" width="480" height="180" fill="#fff"/><rect x="8" y="16" width="112" height="146" fill="#e3f2fd" stroke="#1565c0" stroke-width="2"/>'+T(64,40,"Zentrale")+`<rect x="22" y="66" width="84" height="42" rx="6" fill="#fff" stroke="${f}" stroke-width="3"/><text x="64" y="94" text-anchor="middle" font-size="20" font-weight="700" fill="${f}">${u} V</text>`;
+ g+=L(120,45,GMV==="bruch"?160:220,45)+(GMV==="bruch"?L(185,45,220,45)+L(164,35,181,55,3,rot)+L(181,35,164,55,3,rot):"");
+ g+=L(220,45,GMV==="aus"?270:280,GMV==="aus"?17:38,3,GMV==="aus"?rot:"#222")+L(278,33,278,45)+L(278,45,400,45)+T(250,78,"Melder (Öffner)");
+ g+=L(400,45,400,72)+'<rect x="390" y="72" width="20" height="48" fill="#fff" stroke="#222" stroke-width="2.5"/>'+L(400,120,400,145)+L(400,145,120,145)+T(418,101,"R_E","start");
+ if(GMV==="kurz")g+=L(190,45,190,145,4,rot);
+ document.getElementById("gmvBild").innerHTML=`<svg viewBox="0 0 480 180" role="img" aria-label="Meldergruppe" style="width:100%;max-width:560px">${g}</svg>`;
+ document.getElementById("gmvTxt").innerHTML='<div class="merke">'+{ruhe:"<b>Ruhe:</b> Der Kontakt ist geschlossen, der Ruhestrom fließt. Die Zentrale misst den Sollwert.",aus:"<b>Ausgelöst:</b> Der Öffner ist offen, es fließt kein Strom. An den Klemmen liegt die volle Spannung.",bruch:"<b>Drahtbruch:</b> Auch hier fließt kein Strom. Die Zentrale kann das nicht vom Auslösen unterscheiden und meldet Alarm.",kurz:"<b>Kurzschluss:</b> An den Klemmen liegen 0 V. Auch das weicht vom Sollwert ab und wird gemeldet."}[GMV]+'</div><p class="klein">Beispiel mit U = 12 V, R<sub>i</sub> = 5 kΩ, R<sub>E</sub> = 15 kΩ.</p>';}
+const INFO_GMA={
+g1:()=>`<p>Gefahrenmeldeanlagen melden Brand, Einbruch oder Überfall. Viele Einbruchmelderzentralen nehmen zusätzlich <b>technische Melder</b> auf, zum Beispiel für Gas und Wasser.</p>
+ <table><tr><th>Alarmierungstyp</th><th>unscharf</th><th>extern scharf</th></tr><tr><td>Einbruch</td><td>keine Meldung</td><td>Sirene, Blitzleuchte, Leitstelle</td></tr><tr><td><b>Überfall</b></td><td colspan="2">immer <b>still</b>, nur an die Leitstelle</td></tr><tr><td><b>Technik</b> (Gas, Wasser)</td><td>Innensirene und Summer</td><td>Zentrale meldet nur an die Leitstelle, keine Außensirene</td></tr></table>
+ <div class="merke"><b>Merke:</b> Überfall- und technische Melder arbeiten <b>rund um die Uhr</b>. Sie hängen nicht vom Scharfschalten ab.</div>
+ <div class="achtung"><b>Hausalarm ist kein Überfallalarm:</b> Der blaue Hausalarmtaster warnt laut alle Personen im Gebäude. Der Überfallmelder ruft unbemerkt Hilfe.</div>
+ <p>Der Überfallmelder sitzt unauffällig und griffbereit, geschützt gegen versehentliches Drücken. Eine Papierplombe zeigt, ob er benutzt wurde. Norm: DIN VDE 0833-1 und -3.</p>${TBV("Gefahrenmeldeanlagen")}`,
+g2:()=>`<p>Der richtige Ort entscheidet, ob ein Melder rechtzeitig auslöst.</p>
+ <div class="merke"><span class="formel">d = M<sub>Gas</sub> / M<sub>Luft</sub></span> mit M<sub>Luft</sub> = 29 g/mol. &nbsp; d &gt; 1: Gas sinkt zu Boden. &nbsp; d &lt; 1: Gas steigt auf.</div>
+ <table><tr><th>Gas</th><th>Verhalten</th><th>Gasmelder</th></tr><tr><td>Propan, Butan (Flüssiggas)</td><td>schwerer als Luft</td><td>in geringer Höhe über dem Boden</td></tr><tr><td>Methan (Erdgas)</td><td>leichter als Luft</td><td>nahe der Decke</td></tr></table>
+ <div class="achtung"><b>Ungeeignet:</b> neben Tür, Fenster oder Dunstabzug, im Wasserdampf, im Schrank. Silikonsprays und aggressive Reiniger schädigen den Sensor.</div>
+ <div class="zwei"><div class="merke"><b>Wassermelder:</b> Fühler am Boden, an der tiefsten Stelle, an der es sonst trocken ist. Der WM5 löst bei etwa 2 mm Wasser aus.</div><div class="merke"><b>Gasmelder GM2:</b> löst bei 20 % der unteren Explosionsgrenze (UEG) von Propan aus. Prüfung laut Hersteller alle 6 Monate.</div></div>
+ <p class="klein">Es gilt immer die Montageanleitung des Herstellers.</p>`,
+g3:()=>`<p>Die Melder liegen mit einem Abschlusswiderstand R<sub>E</sub> an einer Meldergruppe. Die Zentrale speist sie über ihren inneren Widerstand R<sub>i</sub> und misst die Spannung U<sub>MG</sub>. Probiere die Zustände aus.</p><div id="viz"></div>
+ <div class="merke"><span class="formel">U<sub>MG</sub> = U · R<sub>E</sub> / (R<sub>i</sub> + R<sub>E</sub>)</span></div>
+ <table><tr><th>Messwert</th><th>Bedeutung</th></tr><tr><td>Sollwert</td><td>Ruhe, alles in Ordnung</td></tr><tr><td>volle Spannung</td><td>Melder ausgelöst oder Leitung unterbrochen</td></tr><tr><td>0 V</td><td>Kurzschluss</td></tr><tr><td>etwas zu klein</td><td>zweiter Widerstand liegt parallel</td></tr></table>
+ <h3>Anschluss der drei Melder</h3><ul><li><b>Überfallmelder:</b> Öffner in Reihe mit R<sub>E</sub></li><li><b>Gasmelder:</b> zuerst eigene Versorgung 12 V, dann den Alarmkontakt in Reihe mit R<sub>E</sub></li><li><b>Wassermelder WM5:</b> weiß und braun zur Zentrale, grün und gelb zum Widerstand; er wird aus der Meldergruppe versorgt</li></ul>`,
+g4:()=>`<p><b>Weg des Alarms:</b> Melder → Zentrale (EMZ) → Übertragungsgerät (IP oder Mobilfunk) → Notruf- und Serviceleitstelle (<b>NSL</b>) → Polizei, Feuerwehr, Hausmeister oder Fachbetrieb.</p>
+ <div class="merke"><b>Alarmplan:</b> Der Betreiber legt schriftlich fest, wer in welcher Reihenfolge informiert wird und was vor Ort zu tun ist. Zu jeder Uhrzeit muss jemand erreichbar sein.</div>
+ <table><tr><th>Meldung</th><th>richtig</th><th>falsch</th></tr><tr><td>Überfall</td><td>ruhig bleiben, Forderungen erfüllen, nur ohne Gefahr drücken</td><td>Täter aufhalten, in der Rezeption zurückrufen</td></tr><tr><td>Gas</td><td>lüften, Gaszufuhr schließen, Gebäude verlassen, von draußen 112 rufen</td><td>Licht schalten, drinnen telefonieren, Flammen</td></tr><tr><td>Wasser</td><td>Haupthahn schließen, Fachbetrieb rufen</td><td>Raum betreten, wenn Wasser an elektrischen Geräten steht</td></tr></table>
+ <h3>Übergabe an den Kunden</h3><ul><li>jeden Melder zeigen und vorführen</li><li>den Kunden selbst bedienen lassen</li><li>Unterlagen übergeben: Bedienungsanleitung, Alarmplan, Prüfprotokoll, Betriebsbuch</li><li>Wartungsvertrag anbieten, Abnahme unterschreiben lassen</li></ul>`};
+const KARTEN_GMA={
+ g1:[["Welche drei Arten von Gefahrenmeldeanlagen nennt DIN VDE 0833?","<b>Brandmeldeanlagen</b>, <b>Einbruchmeldeanlagen</b> und <b>Überfallmeldeanlagen</b>"],["Warum ist der Überfallalarm vor Ort still?","Der Täter soll nichts merken, damit das Personal <b>nicht gefährdet</b> wird."],["Wann sind Überfall-, Gas- und Wassermelder aktiv?","<b>Immer</b>, auch bei unscharfer Anlage"],["Was macht ein technischer Alarm bei extern scharfer Anlage?","Er geht <b>nur an die Leitstelle</b>. Die Außensirene bleibt aus."],["Unterschied Hausalarm und Überfallalarm?","Hausalarm warnt <b>laut</b> alle im Gebäude, Überfallalarm ruft <b>still</b> Hilfe."],["Wozu dient die Papierplombe am Überfallmelder?","Sie zeigt, dass der Melder <b>gedrückt</b> wurde."]],
+ g2:[["Wie berechnest du, ob ein Gas zu Boden sinkt?","d = M<sub>Gas</sub> / M<sub>Luft</sub> mit 29 g/mol. <b>d größer 1</b>: Es sinkt."],["Wohin kommt der Gasmelder bei Flüssiggas?","In <b>geringer Höhe über dem Boden</b>"],["Wohin kommt der Gasmelder bei Erdgas?","<b>Nahe der Decke</b>"],["Nenne drei ungeeignete Plätze für einen Gasmelder.","Neben Tür oder Fenster, neben dem Dunstabzug, im Wasserdampf"],["Wo sitzt der Fühler eines Wassermelders?","Am Boden an der <b>tiefsten</b>, sonst trockenen Stelle"],["Was bedeutet UEG?","<b>Untere Explosionsgrenze</b>: Darunter ist zu wenig Gas in der Luft für eine Explosion."]],
+ g3:[["Warum schließt man die Melder als Öffner an?","Im Ruhezustand fließt Strom. So wird auch ein <b>Drahtbruch</b> bemerkt."],["Formel für U<sub>MG</sub> in Ruhe?","U<sub>MG</sub> = U · R<sub>E</sub> / (R<sub>i</sub> + R<sub>E</sub>)"],["Du misst 0 V an der Meldergruppe. Ursache?","<b>Kurzschluss</b> der Leitung"],["Du misst die volle Spannung. Ursache?","Melder ausgelöst oder <b>Leitung unterbrochen</b>"],["Warum misst du den Wassermelder nicht mit dem Ohmmeter?","Er enthält eine <b>Elektronik</b> und braucht Spannung aus der Meldergruppe."],["Was macht der Gasmelder GM2 direkt nach dem Einschalten?","Er gibt etwa <b>30 s</b> Alarm mit eigenem Warnton, danach geht die Meldung weg."]],
+ g4:[["Wofür steht NSL?","<b>Notruf- und Serviceleitstelle</b>, rund um die Uhr besetzt"],["Was steht im Alarmplan?","Wer wird wann informiert, was ist vor Ort zu tun, welches Codewort gilt"],["Drei Regeln bei Gasalarm?","Keine Schalter und Flammen, lüften, Gebäude verlassen und von draußen 112 rufen"],["Woran erkennst du eine gelungene Einweisung?","Der Kunde <b>zeigt</b> die Bedienung selbst."],["Welche Unterlagen übergibst du?","Bedienungsanleitung, Lage- und Belegungsplan, Prüfprotokoll, Alarmplan, Betriebsbuch"],["Warum plant man manchmal zwei Übertragungswege?","Fällt einer aus, kommt die Meldung trotzdem an."]]};
+const QUIZ_GMA={
+ g1:[
+  {typ:"mc",k:"IA2",f:"In einem Kiosk wird nachmittags der Überfallmelder gedrückt, die Anlage ist unscharf. Was passiert?",o:["Die Meldung geht still an die Leitstelle","Nichts, die Anlage ist ja unscharf","Die Außensirene heult","Die Anlage schaltet sich scharf"],r:0,e:"Überfallmelder sind immer aktiv und melden still."},
+  {typ:"zu",k:"IA1",f:"Ordne die Reaktion bei unscharfer Anlage zu.",p:[["Überfall","still an die Leitstelle"],["Wasser","Innensirene und Summer"],["Bewegungsmelder","kein Alarm"],["Hausalarm","laute Warnung an alle"]],e:"Der Alarmierungstyp legt fest, was die Zentrale tut."},
+  {typ:"mc",k:"IA2",f:"Welcher Satz über technische Alarme stimmt?",o:["Sie lösen die Außensirene nicht aus","Sie sind nur nachts aktiv","Sie rufen immer die Polizei","Sie verhindern das Scharfschalten"],r:0,e:"Ein Technikalarm wird gemeldet, führt aber nicht zum lauten Außenalarm."},
+  {typ:"mc",k:"IB2",f:"Wo bringst du den Überfallmelder in einer Tankstelle an?",o:["verdeckt an der Kasse, für das Personal erreichbar","neben der Eingangstür für Kunden","im Lager hinter dem Regal","an der Zapfsäule"],r:0,e:"Unauffällig, griffbereit und gegen versehentliches Drücken geschützt."}],
+ g2:[
+  {typ:"zahl",k:"IA3",f:"Pentan hat M = 72 g/mol. Berechne d gegenüber Luft (29 g/mol).",l:72/29,nk:2,einheit:"",e:`d = 72 / 29 = ${fx(72/29,2)} → schwerer als Luft`},
+  {typ:"mc",k:"IB2",f:"Ein Wohnmobil hat eine Propananlage. Wo sitzt der Gasmelder richtig?",o:["bodennah, frei und nicht neben der Tür","an der Decke","im geschlossenen Küchenschrank","direkt über dem Kocher"],r:0,e:"Propan ist schwerer als Luft und sammelt sich am Boden."},
+  {typ:"mc",k:"IB2",f:"Welcher Ort passt für den Wassermelder in einer Waschküche?",o:["am Boden neben der Waschmaschine, an der tiefsten Stelle","an der Wand in Augenhöhe","auf der Waschmaschine","im Abfluss"],r:0,e:"Im Abfluss würde er ständig melden, oben zu spät."},
+  {typ:"mc",k:"IC2",f:"Was schadet dem Sensor eines Gasmelders?",o:["Silikonspray","trockenes Tuch","Tageslicht","Zimmertemperatur"],r:0,e:"Silikon und aggressive Reiniger machen ihn unempfindlich."}],
+ g3:[
+  {typ:"zahl",k:"IA3",f:"U = 15 V, R<sub>i</sub> = 3,3 kΩ, R<sub>E</sub> = 6,8 kΩ. Berechne U<sub>MG</sub> in Ruhe.",l:15*6.8/10.1,nk:2,einheit:"V",e:`U<sub>MG</sub> = 15 V · 6,8 / (3,3 + 6,8) = ${fx(15*6.8/10.1,2)} V`},
+  {typ:"zu",k:"IB2",f:"Speisespannung 24 V, Sollwert 16 V. Ordne die Messwerte zu.",p:[["16 V","Ruhe"],["24 V","Drahtbruch oder ausgelöst"],["0 V","Kurzschluss"],["12 V","zweiter Widerstand parallel"]],e:"Bei R<sub>E</sub> = 2 · R<sub>i</sub> ergeben zwei parallele Widerstände genau R<sub>i</sub>, also 12 V."},
+  {typ:"mc",k:"IA2",f:"Warum schließt man einen Überfallmelder als Öffner in Reihe zum Widerstand an?",o:["Ein Drahtbruch wird dadurch bemerkt","Das ist billiger","Dann ist die Sirene leiser","Der Akku hält länger"],r:0,e:"Ruhestromprinzip: Jede Unterbrechung ändert den Messwert."},
+  {typ:"mc",k:"IA1",f:"Welcher dieser Melder wird direkt aus der Meldergruppe versorgt?",o:["Wassermelder WM5","Gasmelder GM2","Touch-Bedienteil","Sirene"],r:0,e:"Der Gasmelder braucht eine eigene 12-V-Versorgung."}],
+ g4:[
+  {typ:"zu",k:"IA1",f:"Ordne die Aufgabe zu.",p:[["Zentrale","wertet die Melder aus"],["Übertragungsgerät","schickt die Meldung weiter"],["Leitstelle","handelt nach dem Alarmplan"],["Polizei","greift bei Überfall ein"]],e:"So läuft der Alarm vom Melder bis zur Hilfe."},
+  {typ:"mc",k:"IC2",f:"Im Heizraum meldet der Gasmelder. Was ist richtig?",o:["Keine Schalter betätigen, Gebäude verlassen, von draußen anrufen","Licht einschalten und nachsehen","Den Melder abklemmen","Mit dem Feuerzeug das Leck suchen"],r:0,e:"Schon ein kleiner Funke kann Gas zünden."},
+  {typ:"mc",k:"IC2",f:"Der Keller steht unter Wasser, die Steckdosen auch. Was tust du?",o:["Raum nicht betreten, Hilfe holen","sofort hineingehen und wischen","den Wassermelder umstecken","die Waschmaschine ausschalten"],r:0,e:"Wasser an elektrischen Teilen: Lebensgefahr durch Stromschlag."},
+  {typ:"mc",k:"IA2",f:"Die Mobilfunkverbindung einer Anlage fällt oft aus. Was hilft am besten?",o:["ein zweiter Übertragungsweg über IP","eine lautere Sirene","mehr Bewegungsmelder","ein größerer Akku"],r:0,e:"Mit zwei Wegen kommt die Meldung auch bei einer Störung an."}]};
+Object.assign(INFO,INFO_GMA); Object.assign(KARTEN,KARTEN_GMA); Object.assign(QUIZ,QUIZ_GMA);
 
 /* =========================================================
    Zusatz BMA: interaktives Streulichtprinzip, Ringbus-Trainer,
